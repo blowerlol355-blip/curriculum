@@ -404,15 +404,15 @@ export const createFacialDetails = (
 
   const cx = 0.025;
 
-  // 1) Mustache positioned cleanly above the mouth line
-  addTuft(cx, -0.052, 0.478, 0.040, 0.017, 0.020, 0.08, 0, 0);
-  addTuft(cx - 0.048, -0.058, 0.475, 0.046, 0.018, 0.020, 0.08, -0.08, 0.18);
-  addTuft(cx + 0.048, -0.058, 0.475, 0.046, 0.018, 0.020, 0.08, 0.08, -0.18);
-  addTuft(cx - 0.092, -0.074, 0.466, 0.036, 0.015, 0.018, 0.08, -0.16, 0.38);
-  addTuft(cx + 0.092, -0.074, 0.466, 0.036, 0.015, 0.018, 0.08, 0.16, -0.38);
+  // 1) Mustache positioned clearly above the lowered mouth line (right below nose/glasses)
+  addTuft(cx, -0.014, 0.484, 0.042, 0.016, 0.020, 0.05, 0, 0);
+  addTuft(cx - 0.048, -0.020, 0.480, 0.046, 0.017, 0.020, 0.05, -0.08, 0.16);
+  addTuft(cx + 0.048, -0.020, 0.480, 0.046, 0.017, 0.020, 0.05, 0.08, -0.16);
+  addTuft(cx - 0.090, -0.034, 0.470, 0.034, 0.014, 0.018, 0.05, -0.16, 0.34);
+  addTuft(cx + 0.090, -0.034, 0.470, 0.034, 0.014, 0.018, 0.05, 0.16, -0.34);
 
-  // 2) Small soul patch under lower lip
-  addTuft(cx, -0.172, 0.444, 0.022, 0.018, 0.016, 0.25, 0, 0);
+  // 2) Small soul patch under lower lip (below the lowered mouth)
+  addTuft(cx, -0.184, 0.438, 0.021, 0.016, 0.015, 0.25, 0, 0);
 
   // 3) Chin goatee ("candado" on bottom/front of chin)
   addTuft(cx, -0.234, 0.414, 0.058, 0.028, 0.032, 0.35, 0, 0);
