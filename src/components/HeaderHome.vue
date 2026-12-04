@@ -125,14 +125,18 @@ onMounted(() => {
     display: flex;
     padding: 3px;
     background-color: var(--color-beige-500);
+    border: 1px solid rgba(0, 255, 68, 0.28);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 18px rgba(0, 255, 68, 0.08);
     border-radius: 100px;
     color: var(--color-text-400);
     transition:
       color 0.1s ease-in-out,
-      background-color 0.1s ease-in-out;
+      background-color 0.1s ease-in-out,
+      border-color 0.1s ease-in-out;
 
     &-dark {
       background-color: var(--color-dark-blue-500);
+      border-color: rgba(0, 255, 68, 0.42);
       color: var(--color-white-400);
     }
   }
@@ -175,7 +179,7 @@ onMounted(() => {
     text-transform: uppercase;
 
     &-active {
-      color: var(--color-white-400);
+      color: var(--color-accent-text-400);
     }
   }
 }

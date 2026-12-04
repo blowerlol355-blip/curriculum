@@ -44,7 +44,7 @@ import { projectId, recentProjectId } from "../../../composables/useRouteObserve
     width: 100%;
     height: 100%;
     z-index: calc(var(--z-index-project-background) - 4);
-    background-color: rgb(21, 34, 66);
+    background-color: rgb(3, 14, 6);
     transition: opacity var(--transition-route-duration);
     opacity: 0;
     pointer-events: none;

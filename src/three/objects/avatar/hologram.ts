@@ -8,6 +8,7 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 import { sceneWeights } from "../../../animations/scenes";
 import { avatar } from ".";
 import { aboutProgress } from "../../../animations/transitions/about";
+import { createCurlyHair, createFacialDetails, createGlasses } from "./accessories";
 
 import type { Material, BufferGeometry, Object3D, Skeleton } from "three";
 
@@ -81,8 +82,10 @@ const setupMesh = () => {
   mesh.renderOrder = 23;
 
   const headBone = mesh.getObjectByName("headBone");
-  if (headBone) {
-    // glasses removed
+  if (headBone && material) {
+    headBone.add(createCurlyHair(avatar.uniforms, material));
+    headBone.add(createGlasses(avatar.uniforms, material));
+    headBone.add(createFacialDetails(avatar.uniforms, material));
   }
 
   avatar.transform.add(transform);

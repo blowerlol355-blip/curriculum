@@ -3,8 +3,11 @@
 
 varying vec3 vNormal;
 varying vec3 vViewPosition;
+varying float vRestY;
 
 void main() {
+    vRestY = position.y;
+
     #include <skinbase_vertex>
     #include <begin_vertex>
     #include <skinning_vertex>

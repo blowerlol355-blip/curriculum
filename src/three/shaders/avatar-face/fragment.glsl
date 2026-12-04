@@ -23,7 +23,11 @@ void main() {
 
   vec4 textureColor = texture2D(uTexture, uv);
 
+  // Keep white eye catchlights crisp while darkening brows & pupils to deep black-brown
+  float isHighlight = smoothstep(0.65, 0.90, min(textureColor.r, min(textureColor.g, textureColor.b)));
+  vec3 featureColor = mix(textureColor.rgb * 0.28, vec3(0.96), isHighlight);
+
   float progress = getProgress();
 
-  gl_FragColor = vec4(textureColor.rgb * uSkinColor, progress * textureColor.a);
+  gl_FragColor = vec4(featureColor, progress * textureColor.a);
 }

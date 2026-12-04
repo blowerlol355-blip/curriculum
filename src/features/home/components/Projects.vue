@@ -2,7 +2,7 @@
 import { ref, computed, watch, onMounted } from "vue";
 import { previews } from "../../../content/projects/previews";
 import { locale } from "../../../i18n/store";
-import PreviewCard from "../../projects/components/PreviewCard.vue";
+import ServicesCarousel from "./ServicesCarousel.vue";
 import NotchSection from "../../../components/NotchSection.vue";
 import Banner from "../../../components/Banner.vue";
 import { t } from "../../../i18n/utils/translate";
@@ -50,10 +50,11 @@ onMounted(loadPreviews);
     </div>
     <div v-for="(group, groupIndex) in groups" :key="group.key" class="grid projects-group">
       <h3 class="projects-group-title">{{ t(group.key) }}</h3>
-      <div class="projects-cards">
-        <PreviewCard v-for="preview in group.previews" :key="preview.title" :preview="preview" />
-        <PreviewCard v-if="groupIndex === groups.length - 1 && isFeatureEnabled('startProject')" />
-      </div>
+      <ServicesCarousel
+        :items="group.previews"
+        :mode="group.key === 'my-projects' ? 'projects' : 'services'"
+        :showStartProject="groupIndex === groups.length - 1 && isFeatureEnabled('startProject')"
+      />
     </div>
   </div>
 </template>

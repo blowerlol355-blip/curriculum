@@ -2,10 +2,14 @@
 #include ../includes/about-ambient.glsl;
 
 uniform sampler2D uMatcap;
+uniform vec3 uTint;
+uniform vec3 uLowerTint;
+uniform float uSplitY;
 
 varying vec3 vViewNormal;
 varying vec3 vViewPosition;
 varying vec3 vNormal;
+varying float vRestY;
 
 void main() {
     vec3 viewDir = normalize(vViewPosition);
@@ -14,7 +18,8 @@ void main() {
     vec3 y = cross(viewDir, x);
     vec2 uv = vec2(dot(x, vNormal), dot(y, vNormal)) * 0.495 + 0.5;
 
-    vec3 matcapColor = texture2D(uMatcap, uv).rgb;
+    vec3 tint = vRestY < uSplitY ? uLowerTint : uTint;
+    vec3 matcapColor = texture2D(uMatcap, uv).rgb * tint;
 
     float progress = getProgress();
 

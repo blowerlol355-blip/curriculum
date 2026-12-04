@@ -6,7 +6,7 @@ let material: ShaderMaterial;
 
 const uniforms = {
   uTime: { value: 0 },
-  uColor: { value: new Color("rgb(0, 234, 255)") },
+  uColor: { value: new Color("rgb(0, 255, 76)") },
   uProgress: { value: 0 },
 };
 

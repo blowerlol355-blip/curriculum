@@ -11,15 +11,22 @@ let canvas: HTMLCanvasElement | null = null;
 const init = (_canvas: HTMLCanvasElement) => {
   canvas = _canvas;
 
-  resources.once("ready", () => {
-    threeSizes.init(_canvas);
+  const start = () => {
+    if (!canvas) return;
+    threeSizes.init(canvas);
     camera.init();
     renderTarget.init();
     renderer.init(canvas);
 
     objects.init();
     raycast.init();
-  });
+  };
+
+  if (resources.isReady) {
+    start();
+  } else {
+    resources.once("ready", start);
+  }
 };
 
 const destroy = () => {

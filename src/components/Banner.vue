@@ -76,7 +76,9 @@ watchEffect((onInvalidate) => {
   &-background {
     position: absolute;
     outline: var(--stroke-lg) solid var(--color-beige-400);
-    background-color: #263c70;
+    background-color: #07160b;
+    border: 1px solid var(--color-orange-400);
+    box-shadow: 0 0 18px rgba(0, 255, 68, 0.22);
     top: 0;
     left: 0;
     width: 100%;
@@ -103,8 +105,10 @@ watchEffect((onInvalidate) => {
   }
 
   &-copy {
+    position: relative;
+    z-index: 1;
     font-weight: 700;
-    color: var(--color-white-400);
+    color: var(--color-orange-400);
     font-family: "ProFontWindows";
     text-transform: uppercase;
 

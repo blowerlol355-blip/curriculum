@@ -24,9 +24,10 @@ const init = () => {
   texture.generateMipmaps = false;
   texture.flipY = false;
 
-  // Create a basic material (could be customized later)
+  // Tint scan ring to neon hacker green
   const material = new MeshBasicMaterial({
     map: texture,
+    color: 0x00ff55,
     transparent: true,
     opacity: 1,
   });

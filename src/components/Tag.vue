@@ -19,7 +19,9 @@ const classes = computed(() => ["tag", `tag-variant-${props.variant}`]);
 .tag {
   border-radius: var(--radius-md);
   padding: calc(var(--space-xxs) - var(--stroke-md)) calc(var(--space-sm  ) - var(--stroke-md));
-  border: var(--stroke-md) solid transparent;
+  border: var(--stroke-md) solid rgba(0, 255, 68, 0.32);
+  background-color: rgba(0, 255, 68, 0.08);
+  color: #aaffaa;
 
   &-copy {
     font-size: var(--font-size-xs);

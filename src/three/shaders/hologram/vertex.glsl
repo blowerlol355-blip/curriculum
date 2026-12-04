@@ -21,13 +21,17 @@ void main() {
 
     vec4 worldPosition = modelMatrix * vec4(transformed, 1.0);
 
-    // Normal skinning
+    // Normal skinning (supports both SkinnedMesh body and bone-attached Mesh accessories)
+    #ifdef USE_SKINNING
     vec4 skinnedNormal = vec4(0.0);
     skinnedNormal += boneMatX * vec4(normal, 0.0) * skinWeight.x;
     skinnedNormal += boneMatY * vec4(normal, 0.0) * skinWeight.y;
     skinnedNormal += boneMatZ * vec4(normal, 0.0) * skinWeight.z;
     skinnedNormal += boneMatW * vec4(normal, 0.0) * skinWeight.w;
     vNormal = skinnedNormal.xyz;
+    #else
+    vNormal = normalize((modelMatrix * vec4(normal, 0.0)).xyz);
+    #endif
 
     vWorldPos = worldPosition.xyz;
     vPosition = transformed;

@@ -4,12 +4,12 @@ varying vec3 vPosition;
 uniform sampler2D uDiffuseMap;
 uniform float uProgress;
 
-#define COLOR_TOP vec3(0.,0.38,0.69)
-#define COLOR_CYAN vec3(0.27, 1.0, 1.0)
+#define COLOR_TOP vec3(0.02, 0.16, 0.06)
+#define COLOR_CYAN vec3(0.12, 1.0, 0.38)
 
 #define SHADOW_START -0.4
 #define SHADOW_END 0.
-#define SHADOW_COLOR vec3(.0, 0., 0.1)
+#define SHADOW_COLOR vec3(0.0, 0.04, 0.01)
 #define SHADOW_OPACITY 0.5
 
 #define RADIUS 2.11
@@ -39,8 +39,10 @@ void main() {
 
     float shadow = smoothstep(SHADOW_END, SHADOW_START, vPosition.y);
 
-    // Mix base color with cyan color based on ring mask
-    vec3 color = mix(diffuse.rgb, COLOR_CYAN, ring * (0.1 + 0.9 * uProgress));
+    // Recolor pedestal base to matte obsidian dark green-black + glowing neon green rings
+    float baseLuma = dot(diffuse.rgb, vec3(0.299, 0.587, 0.114));
+    vec3 darkPedestal = vec3(baseLuma * 0.10, baseLuma * 0.24, baseLuma * 0.12);
+    vec3 color = mix(darkPedestal, COLOR_CYAN, ring * (0.12 + 0.88 * uProgress));
     color = mix(color, SHADOW_COLOR, shadow * SHADOW_OPACITY);
 
     gl_FragColor = vec4(color, 1.0);
