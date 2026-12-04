@@ -104,7 +104,7 @@ const handleTimelineCreated = (timeline: gsap.core.Timeline, delay: number) => {
       <div class="box-details-content">
         <div class="box-details-title">
           <AppearingText
-            text="Blower"
+            text="Blower Bosques"
             :steps="1"
             :duration="0.35"
             @timeline:created="(tl: gsap.core.Timeline) => handleTimelineCreated(tl, 0)"
@@ -122,6 +122,16 @@ const handleTimelineCreated = (timeline: gsap.core.Timeline, delay: number) => {
               @timeline:created="(tl: gsap.core.Timeline) => handleTimelineCreated(tl, 0.1)"
             />
           </div>
+          <a
+            href="/cv-blower-bosques.pdf"
+            download="CV-Blower-Bosques.pdf"
+            class="box-details-cv children-unclickable"
+            data-cursor="arrow-external"
+            data-sound="click"
+            data-hoversound="hover"
+          >
+            <span>&gt; {{ t("download-cv") }}</span>
+          </a>
         </div>
       </div>
     </div>
@@ -139,13 +149,13 @@ const handleTimelineCreated = (timeline: gsap.core.Timeline, delay: number) => {
     position: absolute;
     padding-bottom: 3px;
     padding-right: var(--line-length);
-    width: 240px;
-    max-width: calc(var(--svw) * 30);
+    width: 276px;
+    max-width: calc(var(--svw) * 32);
     transform: translate(-100%, -50%);
   }
 
   @include mixins.landscape-large {
-    width: 240px;
+    width: 276px;
   }
 
   &::after,
@@ -233,6 +243,7 @@ const handleTimelineCreated = (timeline: gsap.core.Timeline, delay: number) => {
     display: flex;
     font-size: var(--font-size-sm);
     flex-direction: column;
+    gap: var(--space-xs);
 
     @include mixins.mq("md") {
       font-size: var(--font-size-md);
@@ -240,6 +251,37 @@ const handleTimelineCreated = (timeline: gsap.core.Timeline, delay: number) => {
 
     &-copy {
       flex: 0.5;
+    }
+  }
+
+  &-cv {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 4px;
+    padding: 6px 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-cyan-400);
+    background: rgba(0, 255, 68, 0.12);
+    color: var(--color-cyan-400);
+    font-family: "ProFontWindows", monospace;
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    pointer-events: auto;
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      box-shadow 0.2s ease;
+
+    @include mixins.hover {
+      &:hover {
+        background: var(--color-cyan-400);
+        color: #041006;
+        box-shadow: 0 0 16px rgba(0, 255, 68, 0.45);
+      }
     }
   }
 }

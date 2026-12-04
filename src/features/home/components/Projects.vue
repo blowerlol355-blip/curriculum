@@ -66,6 +66,7 @@ onMounted(loadPreviews);
   align-items: center;
   justify-content: center;
   position: relative;
+  z-index: 5;
   width: 100%;
   gap: var(--space-xl);
   padding-left: var(--space-outer);

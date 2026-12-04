@@ -217,6 +217,8 @@ watch(
   }
 
   &-contact {
+    position: relative;
+    z-index: 5;
     width: 100%;
     min-height: calc(var(--lvh) * 100);
     max-height: calc(var(--lvh) * 100);
@@ -226,6 +228,7 @@ watch(
 .about-spacer {
   max-height: calc(var(--lvh) * 250);
   min-height: calc(var(--lvh) * 250);
+  pointer-events: none;
 }
 
 .intro-wrapper {
@@ -235,6 +238,7 @@ watch(
 
   &-spacer {
     display: none;
+    pointer-events: none;
 
     @include mixins.mq("md") {
       display: block;
@@ -251,6 +255,8 @@ watch(
   max-height: calc(var(--lvh) * 100);
   min-height: calc(var(--lvh) * 100);
   overflow: hidden;
+  z-index: 2;
+  pointer-events: none;
 }
 
 .intro-about-hidden {
@@ -264,7 +270,7 @@ watch(
   max-height: calc(var(--lvh) * 100);
   min-height: calc(var(--lvh) * 100);
   overflow: hidden;
-  z-index: -1;
+  z-index: 0;
   display: flex;
   align-items: flex-end;
 

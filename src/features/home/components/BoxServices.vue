@@ -107,25 +107,25 @@ const handleTimelineCreated = (timeline: gsap.core.Timeline, delay: number) => {
 };
 
 const SERVICES_EN = [
-  { name: "Software Web & Páginas Web" },
-  { name: "Apps Móviles (React Native & MAUI)" },
-  { name: "Videojuegos en Unity (C#)" },
-  { name: "C# & .NET Core / Web API" },
-  { name: "JavaScript, React & Next.js" },
-  { name: "SQL Server, MySQL & Blazor" },
-  { name: "Microservicios & Automatizaciones (n8n)" },
-  { name: "Python, PHP & HTML" },
+  { name: "01. Software Web & Páginas Web" },
+  { name: "02. Desarrollo de Apps Móviles" },
+  { name: "03. Videojuegos en Unity" },
+  { name: "04. Arquitectura de APIs REST & Backend" },
+  { name: "05. Automatización, Webhooks & Bots" },
+  { name: "06. Sistemas de Gestión e Inventario" },
+  { name: "07. Diseño de Bases de Datos SQL" },
+  { name: "08. Integración de IA & Dashboards" },
 ] as const satisfies { name: string }[];
 
 const SERVICES_DE = [
-  { name: "Web-Software & Webseiten" },
-  { name: "Mobile Apps (React Native & MAUI)" },
-  { name: "Spieleentwicklung in Unity (C#)" },
-  { name: "C# & .NET Core / Web API" },
-  { name: "JavaScript, React & Next.js" },
-  { name: "SQL Server, MySQL & Blazor" },
-  { name: "Microservices & Automatisierung (n8n)" },
-  { name: "Python, PHP & HTML" },
+  { name: "01. Web-Software & Webseiten" },
+  { name: "02. Mobile-App-Entwicklung" },
+  { name: "03. Videospiele in Unity" },
+  { name: "04. REST-API- & Backend-Architektur" },
+  { name: "05. Automatisierung, Webhooks & Bots" },
+  { name: "06. Unternehmens- & Lagersysteme" },
+  { name: "07. SQL-Datenbankdesign" },
+  { name: "08. KI-Integration & Dashboards" },
 ] as const satisfies { name: string }[];
 
 const services = computed(() => {
@@ -248,19 +248,8 @@ const services = computed(() => {
     &-item {
       display: flex;
       flex-direction: column;
-      padding-left: 18px;
+      padding-left: 0;
       position: relative;
-
-      &::before {
-        content: "";
-        position: absolute;
-        left: 2px;
-        top: 6px;
-        width: 4px;
-        height: 4px;
-        background-color: var(--color-text-cyan-400);
-        border-radius: 50%;
-      }
 
       &-name {
         font-size: var(--font-size-md);
