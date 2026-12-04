@@ -16,10 +16,13 @@ void main() {
   // Flip Y because texture atlases often start from top-left
   row = (ROWS - 1.0) - row;
 
-  // Shift the lower mouth region downward on the face so it sits clearly beneath the 3D mustache
+  // Shift the lower mouth region downward without clamping/stretching pixels
   vec2 localUv = vUv;
-  if (localUv.y < 0.37) {
-    localUv.y = min(localUv.y + 0.095, 0.37);
+  if (localUv.y < 0.38) {
+    localUv.y += 0.095;
+    if (localUv.y >= 0.38) {
+      discard;
+    }
   }
 
   // Scale UVs to a single tile
