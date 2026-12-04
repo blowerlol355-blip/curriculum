@@ -107,25 +107,25 @@ const handleTimelineCreated = (timeline: gsap.core.Timeline, delay: number) => {
 };
 
 const SERVICES_EN = [
+  { name: "Software Web & Páginas Web" },
+  { name: "Apps Móviles (React Native & MAUI)" },
+  { name: "Videojuegos en Unity (C#)" },
   { name: "C# & .NET Core / Web API" },
-  { name: "JavaScript & React" },
-  { name: "SQL Server & MySQL" },
-  { name: "Blazor & MAUI" },
-  { name: "Microservices & Automatizaciones" },
+  { name: "JavaScript, React & Next.js" },
+  { name: "SQL Server, MySQL & Blazor" },
+  { name: "Microservicios & Automatizaciones (n8n)" },
   { name: "Python, PHP & HTML" },
-  { name: "Next.js & React Native" },
-  { name: "SQL, XAMPP & n8n" },
 ] as const satisfies { name: string }[];
 
 const SERVICES_DE = [
+  { name: "Web-Software & Webseiten" },
+  { name: "Mobile Apps (React Native & MAUI)" },
+  { name: "Spieleentwicklung in Unity (C#)" },
   { name: "C# & .NET Core / Web API" },
-  { name: "JavaScript & React" },
-  { name: "SQL Server & MySQL" },
-  { name: "Blazor & MAUI" },
-  { name: "Mikrodienste & Automatizaciones" },
+  { name: "JavaScript, React & Next.js" },
+  { name: "SQL Server, MySQL & Blazor" },
+  { name: "Microservices & Automatisierung (n8n)" },
   { name: "Python, PHP & HTML" },
-  { name: "Next.js & React Native" },
-  { name: "SQL, XAMPP & n8n" },
 ] as const satisfies { name: string }[];
 
 const services = computed(() => {
